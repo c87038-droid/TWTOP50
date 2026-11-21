@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261110-R26-INLINE-PURE-RED-DEEP-GREEN"
+WEB_BUILD = "20261110-R27-DESKTOP-HEADER-FIX"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -48,7 +48,9 @@ if missing:
 st.markdown("""
 <style>
 #MainMenu, footer {visibility:hidden}
-.block-container {max-width: 1500px; padding-top: 1.15rem; padding-bottom: 3rem}
+header[data-testid="stHeader"] {background:rgba(0,0,0,0)}
+div[data-testid="stToolbar"] {top:0.35rem; right:0.55rem}
+.block-container {max-width: 1500px; padding-top: 4.2rem !important; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#142b45;letter-spacing:-.6px}
 .board-subtitle {color:#667b90;font-size:14px;margin-top:3px}
@@ -65,6 +67,11 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .index-note {font-size:12px;color:#cfdfef;margin-top:8px;line-height:1.6}
 @media(max-width:560px){.index-card{padding:14px 12px}.index-main{gap:6px 13px}.index-level{font-size:34px}.index-move{font-size:20px}}
 
+
+@media(min-width:561px){
+  .block-container {padding-top: 4.2rem !important;}
+  .board-title {margin-top: 0.2rem; line-height: 1.25;}
+}
 .board-note {color:#53677c;font-size:13px;margin:8px 0 13px;line-height:1.65}
 .stock-list {display:flex;flex-direction:column;gap:7px}
 .stock-row {display:grid;grid-template-columns:42px minmax(125px,1.1fr) minmax(115px,.82fr) minmax(105px,.80fr) minmax(153px,1fr) minmax(90px,.72fr) minmax(250px,1.9fr) minmax(165px,1.25fr);gap:10px;align-items:center;background:#fff;border:1px solid #e1e8f0;border-left:5px solid #c7d7e6;border-radius:12px;padding:11px 9px;box-shadow:0 1px 3px #142b4510;font-size:14px;color:#24374c}
@@ -106,7 +113,7 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .stock-row .pe-inline strong{font-size:13px}
 }
 @media(max-width:560px) {
-.block-container {padding-left:11px;padding-right:11px;padding-top:0.5rem}
+.block-container {padding-left:11px;padding-right:11px;padding-top:0.75rem !important}
 .stock-row {grid-template-columns:30px minmax(80px,1fr) 95px;grid-template-areas:"rank identity price" "rank identity cap" "flags flags pe" "ma ma ma" "quote quote quote";padding:10px 8px;gap:5px}
 .stock-row .rank{font-size:17px}.stock-row .stock-name {font-size:16px}
 .stock-row .stock-code{font-size:15px;padding:3px 6px}
