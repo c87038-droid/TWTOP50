@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261110-R27-DESKTOP-HEADER-FIX"
+WEB_BUILD = "20261207-R27-SIGNALS-BACKTEST"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -31,8 +31,8 @@ REQUIRED = (
 )
 missing = [name for name in REQUIRED if not hasattr(md, name)]
 if not missing and getattr(md, "DATA_BUILD", None) != EXPECTED_DATA_BUILD:
-    st.error("手機版 R22 需要同步更新 market_data.py，請勿只更新 app.py。")
-    st.info("請將 R22 ZIP 中的 app.py、market_data.py 一起上傳到 GitHub 資料庫根目錄並 Commit changes。")
+    st.error("資料核心版本不符，請同步上傳 R27 更新包的全部程式檔。")
+    st.info("請將 R27 ZIP 中的五個 Python 檔與 requirements.txt 一起上傳到 GitHub 根目錄並 Commit changes。")
     st.stop()
 if missing:
     st.error("GitHub 上的 app.py 與 market_data.py 不是同一個版本，網站暫時無法啟動。")
@@ -48,9 +48,7 @@ if missing:
 st.markdown("""
 <style>
 #MainMenu, footer {visibility:hidden}
-header[data-testid="stHeader"] {background:rgba(0,0,0,0)}
-div[data-testid="stToolbar"] {top:0.35rem; right:0.55rem}
-.block-container {max-width: 1500px; padding-top: 4.2rem !important; padding-bottom: 3rem}
+.block-container {max-width: 1500px; padding-top: 1.15rem; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#142b45;letter-spacing:-.6px}
 .board-subtitle {color:#667b90;font-size:14px;margin-top:3px}
@@ -67,11 +65,6 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .index-note {font-size:12px;color:#cfdfef;margin-top:8px;line-height:1.6}
 @media(max-width:560px){.index-card{padding:14px 12px}.index-main{gap:6px 13px}.index-level{font-size:34px}.index-move{font-size:20px}}
 
-
-@media(min-width:561px){
-  .block-container {padding-top: 4.2rem !important;}
-  .board-title {margin-top: 0.2rem; line-height: 1.25;}
-}
 .board-note {color:#53677c;font-size:13px;margin:8px 0 13px;line-height:1.65}
 .stock-list {display:flex;flex-direction:column;gap:7px}
 .stock-row {display:grid;grid-template-columns:42px minmax(125px,1.1fr) minmax(115px,.82fr) minmax(105px,.80fr) minmax(153px,1fr) minmax(90px,.72fr) minmax(250px,1.9fr) minmax(165px,1.25fr);gap:10px;align-items:center;background:#fff;border:1px solid #e1e8f0;border-left:5px solid #c7d7e6;border-radius:12px;padding:11px 9px;box-shadow:0 1px 3px #142b4510;font-size:14px;color:#24374c}
@@ -113,7 +106,7 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .stock-row .pe-inline strong{font-size:13px}
 }
 @media(max-width:560px) {
-.block-container {padding-left:11px;padding-right:11px;padding-top:0.75rem !important}
+.block-container {padding-left:11px;padding-right:11px;padding-top:0.5rem}
 .stock-row {grid-template-columns:30px minmax(80px,1fr) 95px;grid-template-areas:"rank identity price" "rank identity cap" "flags flags pe" "ma ma ma" "quote quote quote";padding:10px 8px;gap:5px}
 .stock-row .rank{font-size:17px}.stock-row .stock-name {font-size:16px}
 .stock-row .stock-code{font-size:15px;padding:3px 6px}
@@ -751,7 +744,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R26 正紅／深綠滿版卡片（含推估漲跌停；保留 R22 快速報價）</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R27 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
@@ -879,4 +872,13 @@ def live_board():
 </div>''', unsafe_allow_html=True)
 
 
-live_board()
+page = st.radio("功能選單", ["市值排行", "強勢股篩選", "買賣訊號回測"], horizontal=True, key="main_page")
+if page == "市值排行":
+    live_board()
+else:
+    try:
+        from signals_ui import render
+    except ImportError as exc:
+        st.error("請將 R27 更新包的所有 Python 檔案一起上傳：" + str(exc))
+        st.stop()
+    render(page, resources())
