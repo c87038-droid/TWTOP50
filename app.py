@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261207-R27-SIGNALS-BACKTEST"
+WEB_BUILD = "20261208-R28-LONG-LINE-PAGE"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -744,14 +744,25 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R27 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R28 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
+def long_line_state(row):
+    """Strictly below both MAs; unknown inputs stay unknown."""
+    price, half, year = (md.numeric(row.get(k)) for k in ("price", "ma120", "ma240"))
+    if any(v is None or v <= 0 for v in (price, half, year)):
+        return None
+    return price < half and price < year
+
+
 @st.fragment(run_every="10s")
-def live_board():
+def live_board(under_long_lines=False):
     state = resources()
     at = now_tw()
+    if under_long_lines:
+        st.subheader("📉 跌破半年線與年線")
+        st.caption("市值前50大中，股價同時低於半年線（120日）及年線（240日）的股票；相等不列入。盤中以畫面報價判斷，盤後使用官方收盤價。")
     index_card(at)
     if is_session(at):
         st.caption("🟠 盤中模式｜09:00–13:30｜優先取得最新成交價；免費來源可能延遲，須以各檔成交時間為準。")
@@ -826,14 +837,29 @@ def live_board():
         st.caption("背景查詢狀態（耗時是網站抓取時間，不是成交延遲）：")
         for item in quote_feed().summary():
             st.text(item)
+    if under_long_lines:
+        hit_count = sum(long_line_state(r) is True for r in records)
+        unknown_count = sum(long_line_state(r) is None for r in records)
+        a, b, c = st.columns(3)
+        a.metric("同時跌破兩條均線", f"{hit_count} 檔")
+        b.metric("可判讀股票", f"{len(records)-unknown_count} / {len(records)}")
+        c.metric("股價／均線資料不足", f"{unknown_count} 檔")
+        if unknown_count:
+            st.info(f"有 {unknown_count} 檔股價或均線資料不足，暫不列入符合名單；背景日K完成後會自動重新判斷。")
     col_search, col_filter = st.columns([2, 1], gap="small")
     with col_search:
-        search = st.text_input("搜尋股票", placeholder="輸入代號或公司名稱（預設顯示 50 名）", key="stock_filter")
+        search = st.text_input("搜尋股票", placeholder="輸入代號或公司名稱", key="long_line_search" if under_long_lines else "stock_filter")
     with col_filter:
-        selected = st.selectbox("快速篩選", ["全部50名", "≤5日線", "≤20日線", "同時≤5＋20日線", "≤半年線", "≤年線", "同時≤半年＋年線", "漲停", "跌停", "均線資料不足"], key="alert_filter")
+        if under_long_lines:
+            st.caption("固定條件：股價 < MA120 且股價 < MA240。列出目前在線下的股票，未限定今天剛跌破。")
+            selected = "全部50名"
+        else:
+            selected = st.selectbox("快速篩選", ["全部50名", "≤5日線", "≤20日線", "同時≤5＋20日線", "≤半年線", "≤年線", "同時≤半年＋年線", "漲停", "跌停", "均線資料不足"], key="alert_filter")
 
     visible = []
     for r in records:
+        if under_long_lines and long_line_state(r) is not True:
+            continue
         if search and search.strip().lower() not in (r["code"]+r["name"]).lower():
             continue
         if selected == "≤5日線" and r.get("ma5_alert") is not True: continue
@@ -849,8 +875,9 @@ def live_board():
 
     tool1, tool2 = st.columns([1, 1], gap="small")
     with tool1:
-        st.download_button("⬇️ 下載完整 50 名 CSV", data=csv_bytes(records, now_tw()),
-                           file_name=f"台股市值前50大_{now_tw():%Y%m%d_%H%M}.csv", mime="text/csv",
+        st.download_button("⬇️ 下載本頁符合名單 CSV" if under_long_lines else "⬇️ 下載完整 50 名 CSV",
+                           data=csv_bytes(visible if under_long_lines else records, now_tw()),
+                           file_name=f"{'跌破半年線與年線' if under_long_lines else '台股市值前50大'}_{now_tw():%Y%m%d_%H%M}.csv", mime="text/csv",
                            use_container_width=True, key="csv_all")
     with tool2:
         if st.button("🔄 立即重新整理", use_container_width=True, key="manual_refresh"):
@@ -862,7 +889,10 @@ def live_board():
         header = '''<div class="stock-row stock-head"><div>名次</div><div>股票代碼／公司名稱</div><div>股價</div><div>市值</div><div>漲跌停／警示</div><div>本益比</div><div>5／20／季／半年／年線</div><div>資料時間</div></div>'''
         st.markdown('<div class="stock-list">'+header+''.join(stock_html(r) for r in visible)+'</div>', unsafe_allow_html=True)
     else:
-        st.info("目前沒有符合篩選條件的股票，請改選『全部50名』。")
+        if under_long_lines:
+            st.info("目前可判讀的股票中，沒有符合兩條均線條件與搜尋文字的股票。" if search else "目前可判讀的市值前50大股票中，沒有股價同時低於半年線與年線的股票。")
+        else:
+            st.info("目前沒有符合篩選條件的股票，請改選『全部50名』。")
 
     st.markdown('''<div class="board-note" style="margin-top:20px">
 <b>資料使用說明：</b>盤中每 15 秒<strong>嘗試</strong>抓取新資料，畫面每 10 秒檢查完成結果，未必為零延遲逐筆成交；盤中從最近正式收盤市值前 200 名中估算前 50 名。
@@ -872,9 +902,11 @@ def live_board():
 </div>''', unsafe_allow_html=True)
 
 
-page = st.radio("功能選單", ["市值排行", "強勢股篩選", "買賣訊號回測"], horizontal=True, key="main_page")
+page = st.radio("功能選單", ["市值排行", "跌破半年線與年線", "強勢股篩選", "買賣訊號回測"], horizontal=True, key="main_page")
 if page == "市值排行":
     live_board()
+elif page == "跌破半年線與年線":
+    live_board(under_long_lines=True)
 else:
     try:
         from signals_ui import render
