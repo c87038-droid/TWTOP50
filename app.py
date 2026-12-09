@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261209-R33-LIGHT-INDEX-CARD"
+WEB_BUILD = "20261209-R34-CHAMPAGNE-INDEX"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -84,13 +84,13 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .summarybox {flex:1;min-width:135px;border:1px solid #dbe5ef;background:#f5f8fc;border-radius:13px;padding:12px}
 .summarybox .metric-label {display:block;color:#52647c;font-size:13px;margin-bottom:5px}
 .summarybox .metric-value {font-weight:800;font-size:21px;color:#173250}
-.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(115deg,#eef5fb,#dce7f2);color:#17324d;border:1px solid #c8d8e7;box-shadow:0 4px 14px #233f5915}
-.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#37536c}
+.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(115deg,#fff9f0,#f3e5ce);color:#4b351e;border:1px solid #dfc8a1;box-shadow:0 4px 14px #61451e15}
+.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#715534}
 .index-main {display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-top:4px}
 .index-level {font-size:clamp(32px,6.3vw,48px);line-height:1.25;font-weight:850;white-space:nowrap;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .index-move {font-size:clamp(18px,3.6vw,24px);line-height:1.4;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.index-up {color:#D60000}.index-down {color:#006B3C}.index-flat {color:#40566b}
-.index-note {font-size:12px;color:#526a7f;margin-top:8px;line-height:1.6}
+.index-up {color:#D60000}.index-down {color:#006B3C}.index-flat {color:#6b5131}
+.index-note {font-size:12px;color:#786344;margin-top:8px;line-height:1.6}
 @media(max-width:560px){.index-card{padding:14px 12px}.index-main{gap:6px 13px}.index-level{font-size:34px}.index-move{font-size:20px}}
 
 .board-note {color:#53677c;font-size:13px;margin:8px 0 13px;line-height:1.65}
@@ -772,7 +772,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R33 淺藍灰大盤卡片 · 暖金色立體按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R34 香檳米色大盤卡片 · 暖金色立體按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
