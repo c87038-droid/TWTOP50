@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261209-R34-CHAMPAGNE-INDEX"
+WEB_BUILD = "20261209-R35-FUND-PLATFORM-PALETTE"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -49,24 +49,24 @@ st.markdown("""
 <style>
 
 
-/* R32: Real navigation buttons, scoped to the main menu. */
-.st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#fffaf1;border:2px solid #e5cd9e;border-radius:18px}
-.st-key-main_navigation h3 {color:#493311 !important;font-size:23px !important}
-.st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#7b6544 !important}
+/* R35: Real navigation buttons, scoped to the main menu. */
+.st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#f4f9fa;border:2px solid #b6dce0;border-radius:18px}
+.st-key-main_navigation h3 {color:#205b69 !important;font-size:23px !important}
+.st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#49656d !important}
 .st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px !important}
 .st-key-main_navigation [data-testid="stColumn"] {width:auto !important;min-width:0 !important}
 .st-key-main_navigation [data-testid="stButton"] button {
     width:100%;min-height:82px;padding:14px 12px;
-    border:2px solid #c3a36c !important;border-radius:14px;
-    background:linear-gradient(#fffdf7,#f6ead2);color:#493311;
-    box-shadow:0 6px 0 #bea06d,0 9px 14px #49331122;
+    border:2px solid #8bbbc3 !important;border-radius:14px;
+    background:linear-gradient(#ffffff,#e0f0f2);color:#205b69;
+    box-shadow:0 6px 0 #8ab2b9,0 9px 14px #17384224;
     transition:transform .12s,box-shadow .12s,background .12s;
 }
 .st-key-main_navigation [data-testid="stButton"] button p {font-size:18px !important;font-weight:800 !important;line-height:1.45;white-space:normal;color:inherit !important}
-.st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#fbe7bd;border-color:#ac7b29 !important;box-shadow:0 8px 0 #bea06d,0 11px 18px #49331130}
-.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#f4ca76,#e9b447);color:#493311;border-color:#a57523 !important;box-shadow:0 6px 0 #a57523,0 9px 14px #49331135}
-.st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #c3a36c}
-.st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #825813;outline-offset:4px}
+.st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#d6ecf0;border-color:#267285 !important;box-shadow:0 8px 0 #8ab2b9,0 11px 18px #17384230}
+.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#258b9d,#166677);color:#ffffff;border-color:#195d6c !important;box-shadow:0 6px 0 #195d6c,0 9px 14px #17384233}
+.st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #8bbbc3}
+.st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #e0a000;outline-offset:4px}
 @media(max-width:980px){.st-key-main_navigation [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
  .st-key-main_navigation {padding:14px 10px 18px}
@@ -75,22 +75,23 @@ st.markdown("""
  .st-key-main_navigation [data-testid="stButton"] button p {font-size:16px !important}
 }
 
+.stApp {background:#f4f9fa}
 #MainMenu, footer {visibility:hidden}
 .block-container {max-width: 1500px; padding-top: 1.15rem; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
-.board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#142b45;letter-spacing:-.6px}
-.board-subtitle {color:#667b90;font-size:14px;margin-top:3px}
+.board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#173842;letter-spacing:-.6px}
+.board-subtitle {color:#49656d;font-size:14px;margin-top:3px}
 .summarybar {display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.summarybox {flex:1;min-width:135px;border:1px solid #dbe5ef;background:#f5f8fc;border-radius:13px;padding:12px}
+.summarybox {flex:1;min-width:135px;border:1px solid #d5ebec;background:#ffffff;border-radius:13px;padding:12px}
 .summarybox .metric-label {display:block;color:#52647c;font-size:13px;margin-bottom:5px}
 .summarybox .metric-value {font-weight:800;font-size:21px;color:#173250}
-.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(115deg,#fff9f0,#f3e5ce);color:#4b351e;border:1px solid #dfc8a1;box-shadow:0 4px 14px #61451e15}
-.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#715534}
+.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(110deg,#087987,#238e9c);color:#ffffff;border:1px solid #087987;box-shadow:0 5px 17px #1c6c7726}
+.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#effafb}
 .index-main {display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-top:4px}
 .index-level {font-size:clamp(32px,6.3vw,48px);line-height:1.25;font-weight:850;white-space:nowrap;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .index-move {font-size:clamp(18px,3.6vw,24px);line-height:1.4;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.index-up {color:#D60000}.index-down {color:#006B3C}.index-flat {color:#6b5131}
-.index-note {font-size:12px;color:#786344;margin-top:8px;line-height:1.6}
+.index-up {color:#D60000}.index-down {color:#006B3C}.index-flat {color:#f2f8f9}
+.index-note {font-size:12px;color:#e1f2f4;margin-top:8px;line-height:1.6}
 @media(max-width:560px){.index-card{padding:14px 12px}.index-main{gap:6px 13px}.index-level{font-size:34px}.index-move{font-size:20px}}
 
 .board-note {color:#53677c;font-size:13px;margin:8px 0 13px;line-height:1.65}
@@ -772,7 +773,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R34 香檳米色大盤卡片 · 暖金色立體按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R35 基金平台同款配色 · 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
