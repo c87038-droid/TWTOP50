@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261209-R29-PROMINENT-NAV"
+WEB_BUILD = "20261209-R30-RAISED-BUTTONS"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -48,57 +48,31 @@ if missing:
 st.markdown("""
 <style>
 
+
+/* R30: Real navigation buttons, scoped to the main menu. */
+.st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#edf5fc;border:2px solid #a9c9e7;border-radius:18px}
+.st-key-main_navigation h3 {color:#173250 !important;font-size:23px !important}
 .st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#486782 !important}
-/* R29: Only the main navigation is styled; strategy radios retain their appearance. */
-.st-key-main_navigation {
-    padding:18px 18px 20px;
-    margin:16px 0 8px;
-    border:2px solid #a9c9e7;
-    border-radius:18px;
-    background:#edf5fc;
-    box-shadow:0 5px 16px #17325012;
+.st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px !important}
+.st-key-main_navigation [data-testid="stColumn"] {width:auto !important;min-width:0 !important}
+.st-key-main_navigation [data-testid="stButton"] button {
+    width:100%;min-height:82px;padding:14px 12px;
+    border:2px solid #7196ba !important;border-radius:14px;
+    background:linear-gradient(#ffffff,#e7f0f9);color:#173250;
+    box-shadow:0 6px 0 #8aa8c5,0 9px 14px #17325022;
+    transition:transform .12s,box-shadow .12s,background .12s;
 }
-.st-key-main_navigation [data-testid="stWidgetLabel"] p {
-    color:#173250 !important;font-size:22px !important;font-weight:850 !important;
-    margin-bottom:10px !important;
-}
-.st-key-main_navigation [role="radiogroup"] {
-    display:grid !important;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:12px !important;
-}
-.st-key-main_navigation label[data-baseweb="radio"] {
-    display:flex !important;align-items:center !important;
-    box-sizing:border-box;min-width:0;min-height:78px;
-    margin:0 !important;padding:14px 12px !important;
-    border:2px solid #9bb8d3;border-radius:13px;
-    background:#fff;color:#173250 !important;cursor:pointer;
-    transition:background .15s,border-color .15s,box-shadow .15s;
-}
-.st-key-main_navigation label[data-baseweb="radio"] p {
-    font-size:18px !important;font-weight:750 !important;line-height:1.5 !important;
-    color:#173250 !important;white-space:normal !important;overflow-wrap:anywhere;
-}
-.st-key-main_navigation label[data-baseweb="radio"]:hover {
-    background:#dceafa;border-color:#2b679a;
-}
-.st-key-main_navigation label[data-baseweb="radio"]:has(input:checked) {
-    background:#173f6b;border-color:#173f6b;box-shadow:0 4px 10px #173f6b35;
-}
-.st-key-main_navigation label[data-baseweb="radio"]:has(input:checked) p {
-    color:#fff !important;font-weight:850 !important;
-}
-.st-key-main_navigation label[data-baseweb="radio"]:focus-within {
-    outline:3px solid #dbac45;outline-offset:3px;
-}
-@media(max-width:980px){
-    .st-key-main_navigation [role="radiogroup"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.st-key-main_navigation [data-testid="stButton"] button p {font-size:18px !important;font-weight:800 !important;line-height:1.45;white-space:normal;color:inherit !important}
+.st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#dbeafa;border-color:#285a88 !important;box-shadow:0 8px 0 #8aa8c5,0 11px 18px #17325030}
+.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#245c91,#173f6b);color:#fff;border-color:#123250 !important;box-shadow:0 6px 0 #0d2845,0 9px 14px #17325035}
+.st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #7196ba}
+.st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #dbac45;outline-offset:4px}
+@media(max-width:980px){.st-key-main_navigation [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
-    .st-key-main_navigation{padding:14px 10px 16px;border-radius:14px}
-    .st-key-main_navigation [role="radiogroup"]{gap:8px !important}
-    .st-key-main_navigation label[data-baseweb="radio"]{min-height:84px;padding:11px 8px !important}
-    .st-key-main_navigation label[data-baseweb="radio"] p{font-size:16px !important}
+ .st-key-main_navigation {padding:14px 10px 18px}
+ .st-key-main_navigation [data-testid="stHorizontalBlock"] {gap:12px 8px !important}
+ .st-key-main_navigation [data-testid="stButton"] button {min-height:86px;padding:10px 7px}
+ .st-key-main_navigation [data-testid="stButton"] button p {font-size:16px !important}
 }
 
 #MainMenu, footer {visibility:hidden}
@@ -798,7 +772,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R29 醒目功能選單 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R30 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
@@ -956,9 +930,22 @@ def live_board(under_long_lines=False):
 </div>''', unsafe_allow_html=True)
 
 
+def select_main_page(name):
+    st.session_state["main_page"] = name
+
+
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "強勢股篩選", "買賣訊號回測")
+MAIN_ICONS = ("📈", "📉", "🔎", "📊")
+if st.session_state.get("main_page") not in MAIN_PAGES:
+    st.session_state["main_page"] = MAIN_PAGES[0]
+page = st.session_state["main_page"]
 with st.container(key="main_navigation"):
-    page = st.radio("功能選單", ["市值排行", "跌破半年線與年線", "強勢股篩選", "買賣訊號回測"], horizontal=True, key="main_page",
-                format_func=lambda name: {"市值排行": "📈 市值排行", "跌破半年線與年線": "📉 跌破半年線與年線", "強勢股篩選": "🔎 強勢股篩選", "買賣訊號回測": "📊 買賣訊號回測"}[name])
+    st.subheader("功能選單")
+    for i, (column, name, icon) in enumerate(zip(st.columns(4, gap="small"), MAIN_PAGES, MAIN_ICONS)):
+        with column:
+            st.button(f"{icon} {name}", key=f"main_nav_button_{i}",
+                      type="primary" if page == name else "secondary",
+                      use_container_width=True, on_click=select_main_page, args=(name,))
     st.caption(f"目前頁面：{page}")
 if page == "市值排行":
     live_board()
