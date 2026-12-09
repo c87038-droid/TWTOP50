@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261209-R35-FUND-PLATFORM-PALETTE"
+WEB_BUILD = "20261209-R36-TEAL-GOLD-ACCENTS"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -51,7 +51,7 @@ st.markdown("""
 
 /* R35: Real navigation buttons, scoped to the main menu. */
 .st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#f4f9fa;border:2px solid #b6dce0;border-radius:18px}
-.st-key-main_navigation h3 {color:#205b69 !important;font-size:23px !important}
+.st-key-main_navigation h3 {color:#205b69 !important;font-size:23px !important;border-left:4px solid #c9a65e;padding-left:10px}
 .st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#49656d !important}
 .st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px !important}
 .st-key-main_navigation [data-testid="stColumn"] {width:auto !important;min-width:0 !important}
@@ -64,7 +64,7 @@ st.markdown("""
 }
 .st-key-main_navigation [data-testid="stButton"] button p {font-size:18px !important;font-weight:800 !important;line-height:1.45;white-space:normal;color:inherit !important}
 .st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#d6ecf0;border-color:#267285 !important;box-shadow:0 8px 0 #8ab2b9,0 11px 18px #17384230}
-.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#258b9d,#166677);color:#ffffff;border-color:#195d6c !important;box-shadow:0 6px 0 #195d6c,0 9px 14px #17384233}
+.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#258b9d,#166677);color:#ffffff;border-color:#c9a65e !important;box-shadow:0 6px 0 #195d6c,0 9px 14px #17384233,inset 0 2px 0 #f0dca6}
 .st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #8bbbc3}
 .st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #e0a000;outline-offset:4px}
 @media(max-width:980px){.st-key-main_navigation [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -85,8 +85,8 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .summarybox {flex:1;min-width:135px;border:1px solid #d5ebec;background:#ffffff;border-radius:13px;padding:12px}
 .summarybox .metric-label {display:block;color:#52647c;font-size:13px;margin-bottom:5px}
 .summarybox .metric-value {font-weight:800;font-size:21px;color:#173250}
-.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(110deg,#087987,#238e9c);color:#ffffff;border:1px solid #087987;box-shadow:0 5px 17px #1c6c7726}
-.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#effafb}
+.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(110deg,#087987,#238e9c);color:#ffffff;border:1px solid #cfb578;border-top:3px solid #ddc38a;box-shadow:0 5px 17px #1c6c7726}
+.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#f4dfae}
 .index-main {display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-top:4px}
 .index-level {font-size:clamp(32px,6.3vw,48px);line-height:1.25;font-weight:850;white-space:nowrap;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .index-move {font-size:clamp(18px,3.6vw,24px);line-height:1.4;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -773,7 +773,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R35 基金平台同款配色 · 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R36 湖水藍＋金色點綴 · 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
