@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261209-R30-RAISED-BUTTONS"
+WEB_BUILD = "20261209-R31-TIFFANY-BUTTONS"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -49,24 +49,24 @@ st.markdown("""
 <style>
 
 
-/* R30: Real navigation buttons, scoped to the main menu. */
-.st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#edf5fc;border:2px solid #a9c9e7;border-radius:18px}
-.st-key-main_navigation h3 {color:#173250 !important;font-size:23px !important}
-.st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#486782 !important}
+/* R31: Real navigation buttons, scoped to the main menu. */
+.st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#f0fcfa;border:2px solid #a1ded7;border-radius:18px}
+.st-key-main_navigation h3 {color:#103d39 !important;font-size:23px !important}
+.st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#42746e !important}
 .st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px !important}
 .st-key-main_navigation [data-testid="stColumn"] {width:auto !important;min-width:0 !important}
 .st-key-main_navigation [data-testid="stButton"] button {
     width:100%;min-height:82px;padding:14px 12px;
-    border:2px solid #7196ba !important;border-radius:14px;
-    background:linear-gradient(#ffffff,#e7f0f9);color:#173250;
-    box-shadow:0 6px 0 #8aa8c5,0 9px 14px #17325022;
+    border:2px solid #69bdb4 !important;border-radius:14px;
+    background:linear-gradient(#f5fffd,#d4f2ed);color:#103d39;
+    box-shadow:0 6px 0 #66aba3,0 9px 14px #17325022;
     transition:transform .12s,box-shadow .12s,background .12s;
 }
 .st-key-main_navigation [data-testid="stButton"] button p {font-size:18px !important;font-weight:800 !important;line-height:1.45;white-space:normal;color:inherit !important}
-.st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#dbeafa;border-color:#285a88 !important;box-shadow:0 8px 0 #8aa8c5,0 11px 18px #17325030}
-.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#245c91,#173f6b);color:#fff;border-color:#123250 !important;box-shadow:0 6px 0 #0d2845,0 9px 14px #17325035}
-.st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #7196ba}
-.st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #dbac45;outline-offset:4px}
+.st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#beebe5;border-color:#238c82 !important;box-shadow:0 8px 0 #66aba3,0 11px 18px #17325030}
+.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#81d8d0,#62c8bd);color:#103d39;border-color:#278e84 !important;box-shadow:0 6px 0 #278e84,0 9px 14px #17325035}
+.st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #69bdb4}
+.st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #125f59;outline-offset:4px}
 @media(max-width:980px){.st-key-main_navigation [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
  .st-key-main_navigation {padding:14px 10px 18px}
@@ -772,7 +772,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R30 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R31 蒂芬尼藍立體按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
