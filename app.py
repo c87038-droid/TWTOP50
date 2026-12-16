@@ -77,21 +77,19 @@ st.markdown("""
 
 .stApp {background:#f4f9fa}
 
-/* R39 institutional ranking list */
-.inst-list{list-style:none;padding:0;margin:14px 0;border:1px solid #d5ebec;border-radius:12px;overflow:hidden;background:#fff}
-.inst-row{display:grid;grid-template-columns:54px minmax(170px,1.5fr) minmax(165px,1fr) minmax(330px,2fr);align-items:center;gap:16px;padding:16px 18px;border-bottom:1px solid #d5ebec;min-width:0}
-.inst-row:last-child{border-bottom:0}.inst-row:nth-child(even){background:#f4f9fa}
-.inst-rank{font-size:24px;font-weight:850;color:#087987;background:#e7f5f6;border-radius:8px;text-align:center;padding:8px 4px}
-.inst-identity{min-width:0}.inst-name{font-size:22px;font-weight:800;color:#173842;line-height:1.5;overflow-wrap:anywhere}
-.inst-code{font-size:18px;color:#126470;white-space:nowrap;margin-right:8px}
-.inst-meta{font-size:14px;color:#49656d;margin-top:3px}
-.inst-total{padding:8px 0;text-align:right;min-width:0}
-.inst-total>span{font-size:15px;color:#49656d}.inst-total strong{display:block;font-size:25px;font-weight:850;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.inst-total small{font-size:16px}.inst-buy strong{color:#c61919}.inst-sell strong{color:#006b3c}
-.inst-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;color:#49656d;font-size:15px;text-align:right}
-.inst-parts strong{display:block;font-size:18px;color:#205b69;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-@media(max-width:1000px){.inst-row{grid-template-columns:48px minmax(0,1fr) minmax(150px,1fr)}.inst-parts{grid-column:2 / -1;border-top:1px solid #d5ebec;padding-top:10px}}
-@media(max-width:560px){.inst-row{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:14px 12px}.inst-rank{font-size:21px}.inst-name{font-size:21px}.inst-total{grid-column:2;text-align:left;padding:0}.inst-total strong{font-size:25px}.inst-parts{grid-column:1 / -1;font-size:14px;gap:8px}.inst-parts strong{font-size:17px}}
+/* R40 institutional ranking table */
+.inst-table-wrap{overflow-x:auto;margin:14px 0;border:1px solid #c2dcdf;border-radius:10px;background:#fff}
+.inst-table{width:100%;min-width:860px;border-collapse:collapse;font-size:20px;color:#173842}
+.inst-table th{background:#205b69;color:#fff;font-size:18px;font-weight:750;padding:13px 14px;text-align:right;white-space:nowrap}
+.inst-table td{padding:12px 14px;border-bottom:1px solid #d5ebec;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inst-table tbody tr:nth-child(even){background:#edf6f7}.inst-table tbody tr:hover{background:#dceff1}
+.inst-table tbody tr:last-child td{border-bottom:0}
+.inst-table th:first-child,.inst-table td:first-child{text-align:center;width:56px;color:inherit}
+.inst-table th:nth-child(2),.inst-table td:nth-child(2){text-align:left}
+.inst-table .inst-rank{font-weight:800;color:#087987}.inst-table .inst-name{font-size:22px;font-weight:800}
+.inst-code{display:inline-block;min-width:54px;margin-right:10px;color:#126470;font-size:19px}
+.inst-table .inst-total{font-weight:850;font-size:22px}.inst-table .inst-buy{color:#c61919}.inst-table .inst-sell{color:#006b3c}
+@media(max-width:560px){.inst-table{min-width:760px;font-size:18px}.inst-table th{font-size:16px;padding:11px 10px}.inst-table td{padding:11px 10px}.inst-table .inst-name,.inst-table .inst-total{font-size:20px}.inst-code{font-size:18px;min-width:44px;margin-right:6px}}
 
 #MainMenu, footer {visibility:hidden}
 .block-container {max-width: 1500px; padding-top: 1.15rem; padding-bottom: 3rem}
@@ -1022,15 +1020,16 @@ def show_institutional_ranking(direction):
         def signed(n):
             return ir.lots(n).replace("-", "−")
         rows.append(
-            f'<li class="inst-row" value="{r["rank"]}"><span class="inst-rank">{r["rank"]:02d}</span>'
-            f'<div class="inst-identity"><div class="inst-name"><span class="inst-code">{escape(r["code"])}</span> {escape(r["name"])}</div>'
-            f'<div class="inst-meta">{r["market"]} · {r["day"]}</div></div>'
-            f'<div class="inst-total {net_class}"><span>三大法人合計</span><strong>{signed(r["total"])} <small>張</small></strong></div>'
-            f'<div class="inst-parts"><div>外資及陸資<strong>{signed(r["foreign"])}</strong></div>'
-            f'<div>投信<strong>{signed(r["trust"])}</strong></div>'
-            f'<div>自營商<strong>{signed(r["dealer"])}</strong></div></div></li>')
-    st.markdown('<ol class="inst-list" aria-label="' + heading + '">' + ''.join(rows) + '</ol>', unsafe_allow_html=True)
-    st.caption("分項數量單位為張，顯示到小數第三位（1股）；法人買賣超為籌碼觀察資料。")
+            f'<tr class="inst-row"><td class="inst-rank">{r["rank"]:02d}</td>'
+            f'<td class="inst-name"><span class="inst-code">{escape(r["code"])}</span>{escape(r["name"])}</td>'
+            f'<td class="inst-total {net_class}">{signed(r["total"])}</td>'
+            f'<td>{signed(r["foreign"])}</td><td>{signed(r["trust"])}</td>'
+            f'<td>{signed(r["dealer"])}</td></tr>')
+    st.caption("單位：張｜手機可左右滑動查看外資、投信及自營商明細。")
+    header = '<thead><tr><th scope="col">排名</th><th scope="col">股票代號／名稱</th><th scope="col">法人合計</th><th scope="col">外資及陸資</th><th scope="col">投信</th><th scope="col">自營商</th></tr></thead>'
+    st.markdown('<div class="inst-table-wrap" role="region" aria-label="' + heading + '（單位：張）" tabindex="0"><table class="inst-table">' + header + '<tbody>' + ''.join(rows) + '</tbody></table></div>', unsafe_allow_html=True)
+    st.caption("張數顯示到小數第三位（1股）；正數為買超、負數為賣超。")
+
 
 
 def select_main_page(name):
