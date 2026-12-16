@@ -1036,8 +1036,8 @@ def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "跌破半年線與年線", "強勢股篩選", "買賣訊號回測", "三大法人買超前20名", "三大法人賣超前20名")
-MAIN_ICONS = ("📈", "📉", "🔎", "📊", "📥", "📤")
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "強勢股篩選", "買賣訊號回測")
+MAIN_ICONS = ("📈", "📉", "📥", "📤", "🔎", "📊")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
