@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261209-R36-TEAL-GOLD-ACCENTS"
+WEB_BUILD = "20261216-R37-INSTITUTIONAL-TOP20"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -53,7 +53,7 @@ st.markdown("""
 .st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#f4f9fa;border:2px solid #b6dce0;border-radius:18px}
 .st-key-main_navigation h3 {color:#205b69 !important;font-size:23px !important;border-left:4px solid #c9a65e;padding-left:10px}
 .st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#49656d !important}
-.st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px !important}
+.st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px !important}
 .st-key-main_navigation [data-testid="stColumn"] {width:auto !important;min-width:0 !important}
 .st-key-main_navigation [data-testid="stButton"] button {
     width:100%;min-height:82px;padding:14px 12px;
@@ -76,6 +76,22 @@ st.markdown("""
 }
 
 .stApp {background:#f4f9fa}
+
+/* R37 institutional ranking cards */
+.inst-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+.inst-card{background:#fff;border:1px solid #d5ebec;border-top:3px solid #c9a65e;border-radius:15px;padding:18px;box-shadow:0 4px 12px #17384213;min-width:0}
+.inst-top{display:flex;align-items:center;gap:12px}
+.inst-rank{font-size:25px;font-weight:850;color:#087987;background:#e7f5f6;border-radius:10px;min-width:48px;text-align:center;padding:8px 5px}
+.inst-identity{min-width:0}.inst-name{font-size:21px;font-weight:800;color:#173842;line-height:1.5;overflow-wrap:anywhere}
+.inst-code{font-size:17px;color:#126470;background:#e6f6f7;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.inst-meta{font-size:13px;color:#49656d;margin-top:3px}
+.inst-total{margin:15px 0 12px;padding:12px;border-radius:10px;background:#f4f9fa}
+.inst-total>span{font-size:14px;color:#49656d}.inst-total strong{display:block;font-size:28px;font-weight:850;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.inst-total small{font-size:16px}.inst-buy strong{color:#c61919}.inst-sell strong{color:#006b3c}
+.inst-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;color:#49656d;font-size:14px}
+.inst-parts strong{display:block;font-size:17px;color:#205b69;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:700px){.inst-grid{grid-template-columns:1fr}.inst-card{padding:15px}.inst-name{font-size:20px}.inst-total strong{font-size:26px}.inst-parts strong{font-size:16px}}
+
 #MainMenu, footer {visibility:hidden}
 .block-container {max-width: 1500px; padding-top: 1.15rem; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
@@ -773,7 +789,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R36 湖水藍＋金色點綴 · 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R37 法人買超／賣超前20名 · 湖水藍＋金色點綴 · 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
@@ -931,18 +947,103 @@ def live_board(under_long_lines=False):
 </div>''', unsafe_allow_html=True)
 
 
+
+@st.cache_data(ttl=900, show_spinner=False, max_entries=64)
+def institutional_snapshot(day, latest):
+    import institutional_rank as ir
+    return ir.fetch_snapshot(day, latest=latest)
+
+
+@st.fragment(run_every="15m")
+def show_institutional_ranking(direction):
+    try:
+        import institutional_rank as ir
+    except ImportError:
+        st.error("請將 R37 更新包的 institutional_rank.py 與 app.py 一起上傳到 GitHub 根目錄。")
+        return
+    heading = "三大法人買超前20名" if direction == "buy" else "三大法人賣超前20名"
+    st.subheader(("📥 " if direction == "buy" else "📤 ") + heading)
+    st.caption("上市＋上櫃普通股合併排名｜不限市值前50大｜依官方三大法人合計淨股數排序，1張＝1,000股。")
+    today = now_tw().date()
+    c1, c2, c3 = st.columns([1, 2, 1])
+    specific = c1.checkbox("查詢指定日期", key="inst_specific")
+    selected_day = c2.date_input("查詢日期（台灣）", today, max_value=today, disabled=not specific, key="inst_query_day")
+    if c3.button("🔄 更新法人資料", use_container_width=True, key="inst_refresh"):
+        institutional_snapshot.clear()
+        st.rerun()
+    query_day = selected_day if specific else today
+    config = (query_day, not specific)
+    try:
+        with st.spinner("讀取證交所與櫃買中心法人日報…"):
+            snapshot = institutional_snapshot(*config)
+        st.session_state["inst_last_success"] = (config, snapshot)
+    except Exception as exc:
+        prior = st.session_state.get("inst_last_success")
+        if not specific and prior and prior[0] == config:
+            snapshot = prior[1]
+            st.warning("本次更新失敗，沿用上次成功資料；請以以下交易日為準。原因：" + str(exc)[:240])
+        else:
+            st.error("暫時無法產生雙市場排行榜：" + str(exc)[:350])
+            st.info("可稍後按「更新法人資料」，或改查已公布資料的交易日。")
+            st.markdown("[證交所法人日報](https://www.twse.com.tw/zh/trading/foreign/t86.html)　｜　[櫃買中心法人明細](https://www.tpex.org.tw/zh-tw/mainboard/trading/major-institutional/detail/day.html)")
+            return
+    if snapshot["day"] < query_day and not specific:
+        st.info(f"最近取得的共同交易日為 {snapshot['day']}。今日可能休市或法人日報尚未齊備；盤中顯示的是已公布的盤後資料。")
+    ranked = ir.rank_stocks(snapshot, direction)
+    a, b, c = st.columns(3)
+    a.metric("資料交易日", snapshot["day"].isoformat())
+    b.metric("上市／上櫃資料檔數", f"{len(snapshot['reports']['上市']['records'])}／{len(snapshot['reports']['上櫃']['records'])}")
+    c.metric("本榜股票", f"{len(ranked)} 檔")
+    st.caption(f"資料抓取時間：{snapshot['retrieved']:%Y-%m-%d %H:%M:%S}（台灣）；每15分鐘重新查詢，可手動更新。外資欄為外資及陸資，不含外資自營商；自營商含自行買賣及避險。")
+    st.caption("買超榜由正淨額大到小排列；賣超榜由負淨額小到大排列。分項保留正負號，排名採官方合計；數量不是買賣金額。普通股範圍排除ETF、權證、特別股與臺灣存託憑證。")
+    with st.expander("官方資料來源與日期"):
+        for market, report in snapshot["reports"].items():
+            st.markdown(f"**{market}** · {report['day']} · {len(report['records'])} 檔：[官方原始資料]({report['source_url']})")
+        if snapshot.get("notes"):
+            st.caption("最近日期未能組成同日資料，已回查最近共同交易日。")
+            for note in snapshot["notes"][:4]:
+                st.caption(note)
+    search = st.text_input("在本榜20名中搜尋", placeholder="股票代號或公司名稱", key="inst_search_" + direction).strip()
+    visible = [r for r in ranked if not search or search.casefold() in (r["code"] + r["name"]).casefold()]
+    st.download_button("⬇️ 下載完整前20名 CSV", ir.csv_bytes(ranked),
+                       f"{heading}_{snapshot['day']}.csv", "text/csv", key="inst_csv_" + direction,
+                       use_container_width=True)
+    st.caption("CSV保留原始股數及換算張數；搜尋只縮小畫面顯示，不變更前20名排行與下載內容。")
+    if not ranked:
+        st.info("官方資料中目前沒有符合此方向的股票，不以零買賣超補足20名。")
+        return
+    if not visible:
+        st.info("本榜前20名中沒有符合搜尋文字的股票。")
+        return
+    cards = []
+    for r in visible:
+        net_class = "inst-buy" if r["total"] > 0 else "inst-sell"
+        def signed(n):
+            return ir.lots(n).replace("-", "−")
+        cards.append(
+            f'<article class="inst-card"><div class="inst-top"><span class="inst-rank">{r["rank"]:02d}</span>'
+            f'<div class="inst-identity"><div class="inst-name"><span class="inst-code">{escape(r["code"])}</span> {escape(r["name"])}</div>'
+            f'<div class="inst-meta">{r["market"]} · {r["day"]}</div></div></div>'
+            f'<div class="inst-total {net_class}"><span>三大法人合計</span><strong>{signed(r["total"])} <small>張</small></strong></div>'
+            f'<div class="inst-parts"><div>外資及陸資<strong>{signed(r["foreign"])}</strong></div>'
+            f'<div>投信<strong>{signed(r["trust"])}</strong></div>'
+            f'<div>自營商<strong>{signed(r["dealer"])}</strong></div></div></article>')
+    st.markdown('<div class="inst-grid">' + ''.join(cards) + '</div>', unsafe_allow_html=True)
+    st.caption("分項數量單位為張，顯示到小數第三位（1股）；法人買賣超為籌碼觀察資料。")
+
+
 def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "跌破半年線與年線", "強勢股篩選", "買賣訊號回測")
-MAIN_ICONS = ("📈", "📉", "🔎", "📊")
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "強勢股篩選", "買賣訊號回測", "三大法人買超前20名", "三大法人賣超前20名")
+MAIN_ICONS = ("📈", "📉", "🔎", "📊", "📥", "📤")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
 with st.container(key="main_navigation"):
     st.subheader("功能選單")
-    for i, (column, name, icon) in enumerate(zip(st.columns(4, gap="small"), MAIN_PAGES, MAIN_ICONS)):
+    for i, (column, name, icon) in enumerate(zip(st.columns(6, gap="small"), MAIN_PAGES, MAIN_ICONS)):
         with column:
             st.button(f"{icon} {name}", key=f"main_nav_button_{i}",
                       type="primary" if page == name else "secondary",
@@ -952,6 +1053,10 @@ if page == "市值排行":
     live_board()
 elif page == "跌破半年線與年線":
     live_board(under_long_lines=True)
+elif page == "三大法人買超前20名":
+    show_institutional_ranking("buy")
+elif page == "三大法人賣超前20名":
+    show_institutional_ranking("sell")
 else:
     try:
         from signals_ui import render
