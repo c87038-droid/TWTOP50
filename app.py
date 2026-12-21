@@ -1036,14 +1036,14 @@ def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "強勢股篩選", "買賣訊號回測")
-MAIN_ICONS = ("📈", "📉", "📥", "📤", "🔎", "📊")
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "強勢股篩選", "買賣訊號回測")
+MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "🔎", "📊")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
 with st.container(key="main_navigation"):
     st.subheader("功能選單")
-    for i, (column, name, icon) in enumerate(zip(st.columns(6, gap="small"), MAIN_PAGES, MAIN_ICONS)):
+    for i, (column, name, icon) in enumerate(zip(st.columns(len(MAIN_PAGES), gap="small"), MAIN_PAGES, MAIN_ICONS)):
         with column:
             st.button(f"{icon} {name}", key=f"main_nav_button_{i}",
                       type="primary" if page == name else "secondary",
@@ -1057,6 +1057,13 @@ elif page == "三大法人買超前20名":
     show_institutional_ranking("buy")
 elif page == "三大法人賣超前20名":
     show_institutional_ranking("sell")
+elif page == "連續買超前20名":
+    try:
+        from consecutive_ui import render
+    except ImportError:
+        st.error("請同步上傳 R41 更新包中的 consecutive_buy.py 與 consecutive_ui.py。")
+    else:
+        render()
 else:
     try:
         from signals_ui import render
