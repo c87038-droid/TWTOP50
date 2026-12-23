@@ -1,0 +1,83 @@
+"""Large-text dividend history view."""
+from html import escape
+import streamlit as st
+import dividend_policy as dp
+
+
+@st.cache_data(ttl=3600, max_entries=128, show_spinner=False)
+def cached_policy(code):
+    return dp.fetch_policy(code)
+
+
+def year_label(year):
+    return f'{year}（民國{year-1911}年）'
+
+
+def render():
+    st.subheader('💰 歷年股利政策')
+    st.caption('上市／上櫃普通股｜查詢歷年現金股利、股票股利及除權息明細。')
+    with st.form('dividend_query_form'):
+        entered = st.text_input('股票代號', value=st.session_state.get('dividend_query','2330'),
+                                placeholder='例如2330、2317、2454', key='dividend_code_input').strip()
+        submitted = st.form_submit_button('🔍 查詢歷年股利', use_container_width=True)
+    if submitted:
+        try:
+            st.session_state['dividend_query'] = dp.valid_code(entered)
+        except dp.DividendError as exc:
+            st.error(str(exc))
+            return
+    code = st.session_state.setdefault('dividend_query', '2330')
+    span = st.selectbox('顯示年度', ['近10個年度', '近5個年度', '全部年度'], key='dividend_span')
+    if st.button('🔄 重新讀取股利資料', key='dividend_refresh', use_container_width=True):
+        cached_policy.clear()
+        st.rerun()
+    st.markdown('[公開資訊觀測站：核對公司公告](https://mops.twse.com.tw/mops/#/web/home)　｜　[FinMind：股利資料說明](https://finmind.github.io/tutor/TaiwanMarket/Fundamental/#taiwanstockdividend)')
+    try:
+        with st.spinner('讀取歷年股利政策…'):
+            result = cached_policy(code)
+    except Exception:
+        st.error('暫時無法取得股利資料，可能是來源連線異常或查詢額度限制。請稍後重新讀取，或至公開資訊觀測站查詢。')
+        return
+    name = result.get('name', '')
+    basis_label = '除權息年度' if result.get('basis') == 'ex_date' else '股利所屬年度'
+    if result.get('notice'):
+        st.warning(result['notice'])
+    st.markdown(f"[本次股利資料來源]({result['source']})")
+    st.markdown(f'### {escape(code)} {escape(name)}')
+    announced = max((r['announced'] for r in result['rows']),default='')
+    st.caption(f"資料來源：{result['source_name']}｜查詢完成時間：{result['retrieved']:%Y-%m-%d %H:%M:%S}（台灣）；最新收錄公告日：{announced or '未提供'}。")
+    st.info(f'本次按「{basis_label}」彙整，同年多次配發合計已收錄紀錄。未收錄年度不視為零股利；不同資料來源的年度口徑不混用。')
+    st.caption('股票股利以配股面額（元／股）列示，不是現金入帳或市場價值；合計僅為兩類配發額相加。公告政策不代表已發放，最新年度可能尚未公告完整。')
+    if not result['rows']:
+        st.warning('來源目前沒有這檔股票的股利政策紀錄；可能尚未收錄或代號不適用，不代表歷年皆未配息。')
+        return
+    known_years = [r['year'] for r in result['rows'] if r['year'] is not None]
+    lower = None
+    if span != '全部年度' and known_years:
+        lower = max(known_years) - (10 if span.startswith('近10') else 5) + 1
+        st.caption(f'以最新收錄的{basis_label}向前計算，顯示{lower}年至{max(known_years)}年；期別無法辨識的資料另保留於明細。')
+    rows = [r for r in result['rows'] if lower is None or r['year'] is None or r['year'] >= lower]
+    annual = dp.annual_summary(rows)
+    st.download_button('⬇️ 下載本頁股利明細 CSV', dp.csv_bytes(rows),
+                       f'{code}_歷年股利政策.csv', 'text/csv', key='dividend_csv', use_container_width=True)
+    st.markdown('#### 各年度已收錄股利')
+    if annual:
+        body = []
+        for r in annual:
+            body.append(f'<tr><td>{year_label(r["year"])}</td><td>{dp.display(r["cash"])}</td>'
+                        f'<td>{dp.display(r["stock"])}</td><td class="dividend-total">{dp.display(r["total"])}</td>'
+                        f'<td class="dividend-note">{escape(r["note"])}</td></tr>')
+        header='<thead><tr><th scope="col">年度（彙整口徑見上方）</th><th scope="col">現金股利</th><th scope="col">股票股利</th><th scope="col">合計配發額</th><th scope="col">收錄狀態</th></tr></thead>'
+        st.markdown('<div class="dividend-scroll" role="region" aria-label="歷年股利年度彙整" tabindex="0"><table class="dividend-table">'+header+'<tbody>'+''.join(body)+'</tbody></table></div>', unsafe_allow_html=True)
+    else:
+        st.warning('來源未提供可辨識的所屬年度，請查看以下逐筆明細。')
+    st.caption('金額單位：元／股。畫面最多顯示小數4位，CSV保留來源精度；「—」表示金額缺漏或期別重疊，未當作0。手機可左右滑動查看欄位。')
+    with st.expander('📅 各期配發及除權息明細', expanded=True):
+        body=[]
+        for r in rows:
+            body.append(f'<tr><td>{escape(r["period"])}</td><td>{dp.display(r["cash"])}</td><td>{dp.display(r["stock"])}</td>'
+                        f'<td>{r["cash_ex"] or "—"}</td><td>{r["stock_ex"] or "—"}</td><td>{r["payment"] or "—"}</td>'
+                        f'<td>{r["base"]}</td><td>{r["announced"] or "—"}</td></tr>')
+        header='<thead><tr><th scope="col">來源所屬年／期</th><th scope="col">現金股利</th><th scope="col">股票股利</th><th scope="col">除息日</th><th scope="col">除權日</th><th scope="col">現金發放日</th><th scope="col">分派基準日</th><th scope="col">公告日</th></tr></thead>'
+        st.markdown('<div class="dividend-scroll" role="region" aria-label="股利配發明細" tabindex="0"><table class="dividend-table dividend-detail">'+header+'<tbody>'+''.join(body)+'</tbody></table></div>', unsafe_allow_html=True)
+    st.caption('僅顯示本次來源實際收錄的歷史，不保證完整；缺少的發放日、分派基準日或公告日以「—」顯示。除權息及發放日期可能異動，請以公司最新公告為準。')

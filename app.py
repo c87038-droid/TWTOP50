@@ -91,6 +91,17 @@ st.markdown("""
 .inst-table .inst-total{font-weight:850;font-size:22px}.inst-table .inst-buy{color:#c61919}.inst-table .inst-sell{color:#006b3c}
 @media(max-width:560px){.inst-table{min-width:760px;font-size:18px}.inst-table th{font-size:16px;padding:11px 10px}.inst-table td{padding:11px 10px}.inst-table .inst-name,.inst-table .inst-total{font-size:20px}.inst-code{font-size:18px;min-width:44px;margin-right:6px}}
 
+/* R42 dividend history */
+.dividend-scroll{overflow-x:auto;margin:14px 0;border:1px solid #c2dcdf;border-radius:10px;background:#fff}
+.dividend-table{border-collapse:collapse;width:100%;min-width:790px;font-size:21px;color:#173842}
+.dividend-table th{background:#205b69;color:#fff;font-size:18px;padding:14px;text-align:right;white-space:nowrap}
+.dividend-table td{padding:13px 14px;text-align:right;border-bottom:1px solid #d5ebec;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dividend-table th:first-child,.dividend-table td:first-child{text-align:left;font-weight:750}
+.dividend-table tr:nth-child(even){background:#edf6f7}.dividend-table .dividend-total{color:#126470;font-weight:850}
+.dividend-table .dividend-note{font-size:16px;text-align:left;white-space:normal;min-width:210px}
+.dividend-detail{font-size:18px;min-width:1120px}
+@media(max-width:560px){.dividend-table{font-size:19px}.dividend-table th{font-size:16px}.dividend-table td{padding:11px}}
+
 #MainMenu, footer {visibility:hidden}
 .block-container {max-width: 1500px; padding-top: 1.15rem; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
@@ -1036,8 +1047,8 @@ def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "強勢股篩選", "買賣訊號回測")
-MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "🔎", "📊")
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "歷年股利政策", "強勢股篩選", "買賣訊號回測")
+MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "💰", "🔎", "📊")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
@@ -1062,6 +1073,13 @@ elif page == "連續買超前20名":
         from consecutive_ui import render
     except ImportError:
         st.error("請同步上傳 R41 更新包中的 consecutive_buy.py 與 consecutive_ui.py。")
+    else:
+        render()
+elif page == "歷年股利政策":
+    try:
+        from dividend_ui import render
+    except ImportError:
+        st.error("請同步上傳 R42 更新包中的 dividend_policy.py 與 dividend_ui.py。")
     else:
         render()
 else:
