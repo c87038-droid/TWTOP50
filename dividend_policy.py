@@ -145,12 +145,12 @@ def display(v):
     return text or '0'
 
 
-def csv_bytes(rows):
+def csv_bytes(rows, name=""):
     out=io.StringIO(); w=csv.writer(out)
-    w.writerow(['股票代號','彙整年度','來源所屬期別','現金股利(元/股)',
+    w.writerow(['股票代號','股票名稱','彙整年度','來源所屬期別','現金股利(元/股)',
                 '股票股利(配股面額元/股)','合計(配發額元/股)','除息日','除權日','現金發放日','分派基準日','公告日','年度彙整依據'])
     for r in rows:
-        w.writerow([r['code'],r['year'] or '',r['period'],r['cash'],r['stock'],r['total'],
+        w.writerow([r['code'],name,r['year'] or '',r['period'],r['cash'],r['stock'],r['total'],
                     r['cash_ex'],r['stock_ex'],r['payment'],r['base'],r['announced'],'除權息日期年度' if r.get('basis') == 'ex_date' else '股利所屬年度'])
     return ('\ufeff'+out.getvalue()).encode('utf-8')
 
@@ -244,3 +244,66 @@ def fetch_policy(code, get_json=None):
             return fetch_public_policy(code)
     result.update(basis='earnings',source_name='FinMind TaiwanStockDividend',notice='',name='')
     return result
+
+
+# Official TWSE/TPEx company directory for code/name resolution.
+from concurrent.futures import ThreadPoolExecutor
+import unicodedata
+
+
+def normalized_query(text):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', str(text))).replace('臺','台').casefold()
+
+
+def parse_company_directory(payload, market):
+    if not isinstance(payload,list) or not payload:
+        raise DividendError('公司名稱名單為空或格式異常')
+    output={}
+    for row in payload:
+        if not isinstance(row,dict):raise DividendError('公司名稱資料列格式異常')
+        code=str(row.get('公司代號') or row.get('SecuritiesCompanyCode') or row.get('CompanyCode') or '').strip()
+        if not md.stock_code(code):continue
+        full=str(row.get('公司名稱') or row.get('CompanyName') or '').strip()
+        name=str(row.get('公司簡稱') or row.get('CompanyAbbreviation') or full).strip()
+        if not name:raise DividendError('公司名稱欄位缺漏')
+        item=dict(code=code,name=name,full_name=full,market=market)
+        if code in output and output[code]!=item:raise DividendError('同一代號對應不同公司名稱')
+        output[code]=item
+    if not output:raise DividendError('沒有可辨識的普通股名稱資料')
+    return list(output.values())
+
+
+def fetch_company_directory(get_json=None):
+    get=get_json or md.get_json
+    endpoints={'上市':md.LISTED_SHARES_URL,'上櫃':md.OTC_SHARES_URL}
+    stocks=[];warnings=[]
+    def load(market, url):
+        try:
+            return get(url, timeout=15)
+        except Exception:
+            if market != '上櫃' or get_json is not None:
+                raise
+            req = Request(md.OTC_SHARES_FALLBACK, headers={'User-Agent': 'Mozilla/5.0'})
+            with md.opener().open(req, timeout=15) as response:
+                return list(csv.DictReader(io.StringIO(response.read().decode('utf-8-sig'))))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs={market:pool.submit(load,market,url) for market,url in endpoints.items()}
+        for market,job in jobs.items():
+            try:
+                items=parse_company_directory(job.result(),market)
+                if len(items)<(500 if market=='上市' else 300):
+                    raise DividendError('公司名單不完整')
+                stocks.extend(items)
+            except Exception:
+                warnings.append(market+'公司名稱名單暫無法取得；可改輸入股票代號。')
+    codes=[r['code'] for r in stocks]
+    if len(codes)!=len(set(codes)):raise DividendError('上市與上櫃公司代號重複，暫不進行名稱匹配')
+    return dict(stocks=sorted(stocks,key=lambda r:r['code']),warnings=warnings)
+
+
+def match_companies(query, stocks):
+    q=normalized_query(query)
+    if not q:raise DividendError('請輸入股票代號或名稱，例如2330或台積電。')
+    exact=[r for r in stocks if q in (normalized_query(r['code']),normalized_query(r['name']),normalized_query(r['full_name']))]
+    if exact:return exact
+    return [r for r in stocks if any(q in normalized_query(r[k]) for k in ('code','name','full_name'))]
