@@ -307,3 +307,14 @@ def match_companies(query, stocks):
     exact=[r for r in stocks if q in (normalized_query(r['code']),normalized_query(r['name']),normalized_query(r['full_name']))]
     if exact:return exact
     return [r for r in stocks if any(q in normalized_query(r[k]) for k in ('code','name','full_name'))]
+
+
+
+def external_dividend_links(code, market=''):
+    """User-facing pages, separate from the cached dividend data sources."""
+    code = valid_code(code)
+    suffix = '.TW' if market == '上市' else '.TWO' if market == '上櫃' else ''
+    return (
+        ('Yahoo 股利政策', f'https://tw.stock.yahoo.com/quote/{code}{suffix}/dividend'),
+        ('Goodinfo 股利政策', f'https://goodinfo.tw/tw/StockDividendPolicy.asp?STOCK_ID={code}'),
+    )

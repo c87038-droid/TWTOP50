@@ -799,7 +799,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R37 法人買超／賣超前20名 · 湖水藍＋金色點綴 · 立體功能按鈕 · 半年線＋年線專頁 · 技術篩選＋訊號回測 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R37 法人買超／賣超前20名 · 湖水藍＋金色點綴 · 立體功能按鈕 · 半年線＋年線專頁 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
@@ -1047,8 +1047,8 @@ def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "歷年股利政策", "強勢股篩選", "買賣訊號回測")
-MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "💰", "🔎", "📊")
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "歷年股利政策")
+MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "💰")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
@@ -1082,10 +1082,3 @@ elif page == "歷年股利政策":
         st.error("請同步上傳 R42 更新包中的 dividend_policy.py 與 dividend_ui.py。")
     else:
         render()
-else:
-    try:
-        from signals_ui import render
-    except ImportError as exc:
-        st.error("請將 R27 更新包的所有 Python 檔案一起上傳：" + str(exc))
-        st.stop()
-    render(page, resources())

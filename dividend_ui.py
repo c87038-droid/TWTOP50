@@ -67,6 +67,14 @@ def render():
             st.info('請選擇股票後，按「查看這檔股票」。')
             return
     code = st.session_state.setdefault('dividend_query', '2330')
+    selected_stock = next((r for r in stocks if r['code'] == code), {})
+    link_identity = f"{code} {names.get(code, '')}".strip()
+    st.markdown(f'#### 🔗 {escape(link_identity)}｜股利政策查詢連結')
+    links = dp.external_dividend_links(code, selected_stock.get('market', ''))
+    for column, (label, url) in zip(st.columns(2), links):
+        with column:
+            st.link_button(label, url, use_container_width=True)
+    st.caption('站內資料尚未更新或查不到時，可點上方按鈕另開該檔股票的股利頁面；配發金額與日期請以公司最新公告為準。')
     span = st.selectbox('顯示年度', ['近10個年度', '近5個年度', '全部年度'], key='dividend_span')
     if st.button('🔄 重新讀取股利資料', key='dividend_refresh', use_container_width=True):
         cached_policy.clear()
@@ -77,7 +85,7 @@ def render():
         with st.spinner('讀取歷年股利政策…'):
             result = cached_policy(code)
     except Exception:
-        st.error('暫時無法取得股利資料，可能是來源連線異常或查詢額度限制。請稍後重新讀取，或至公開資訊觀測站查詢。')
+        st.error('暫時無法取得股利資料，可能是來源連線異常或查詢額度限制。可先點上方Yahoo或Goodinfo連結查看該檔股利，或至公開資訊觀測站核對公告。')
         return
     name = names.get(code) or result.get('name', '')
     if not name:
