@@ -1047,8 +1047,8 @@ def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "歷年股利政策")
-MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "💰")
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "歷年股利政策", "股市焦點新聞")
+MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "💰", "📰")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
@@ -1080,5 +1080,13 @@ elif page == "歷年股利政策":
         from dividend_ui import render
     except ImportError:
         st.error("請同步上傳 R42 更新包中的 dividend_policy.py 與 dividend_ui.py。")
+    else:
+        render()
+
+elif page == "股市焦點新聞":
+    try:
+        from news_ui import render
+    except ImportError:
+        st.error("請同步上傳 R45 更新包中的 market_news.py 與 news_ui.py。")
     else:
         render()
