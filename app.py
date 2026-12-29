@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261216-R37-INSTITUTIONAL-TOP20"
+WEB_BUILD = "20261229-R46-FOREIGN-RANGE-HEADER"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -103,7 +103,7 @@ st.markdown("""
 @media(max-width:560px){.dividend-table{font-size:19px}.dividend-table th{font-size:16px}.dividend-table td{padding:11px}}
 
 #MainMenu, footer {visibility:hidden}
-.block-container {max-width: 1500px; padding-top: 1.15rem; padding-bottom: 3rem}
+.block-container {max-width: 1500px; padding-top: calc(5rem + env(safe-area-inset-top, 0px)) !important; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#173842;letter-spacing:-.6px}
 .board-subtitle {color:#49656d;font-size:14px;margin-top:3px}
@@ -161,7 +161,7 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .stock-row .pe-inline strong{font-size:13px}
 }
 @media(max-width:560px) {
-.block-container {padding-left:11px;padding-right:11px;padding-top:0.5rem}
+.block-container {padding-left:11px;padding-right:11px}
 .stock-row {grid-template-columns:30px minmax(80px,1fr) 95px;grid-template-areas:"rank identity price" "rank identity cap" "flags flags pe" "ma ma ma" "quote quote quote";padding:10px 8px;gap:5px}
 .stock-row .rank{font-size:17px}.stock-row .stock-name {font-size:16px}
 .stock-row .stock-code{font-size:15px;padding:3px 6px}
@@ -1047,8 +1047,8 @@ def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "連續買超前20名", "歷年股利政策", "股市焦點新聞")
-MAIN_ICONS = ("📈", "📉", "📥", "📤", "📋", "💰", "📰")
+MAIN_PAGES = ("市值排行", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "外資買超前20名", "連續買超前20名", "歷年股利政策", "股市焦點新聞")
+MAIN_ICONS = ("📈", "📉", "📥", "📤", "🌏", "📋", "💰", "📰")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
@@ -1088,5 +1088,13 @@ elif page == "股市焦點新聞":
         from news_ui import render
     except ImportError:
         st.error("請同步上傳 R45 更新包中的 market_news.py 與 news_ui.py。")
+    else:
+        render()
+
+elif page == "外資買超前20名":
+    try:
+        from foreign_ui import render
+    except ImportError:
+        st.error("請同步上傳 R46 更新包中的 foreign_rank.py 與 foreign_ui.py。")
     else:
         render()
