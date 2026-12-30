@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261230-R47-VOLUME-TOP20"
+WEB_BUILD = "20261231-R48-CHAMPAGNE-GOLD"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -50,23 +50,24 @@ st.markdown("""
 
 
 /* R35: Real navigation buttons, scoped to the main menu. */
-.st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#f4f9fa;border:2px solid #b6dce0;border-radius:18px}
-.st-key-main_navigation h3 {color:#205b69 !important;font-size:23px !important;border-left:4px solid #c9a65e;padding-left:10px}
-.st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#49656d !important}
+.st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#fbf7ee;border:2px solid #d8c396;border-radius:18px}
+.st-key-main_navigation h3 {color:#76501e !important;font-size:23px !important;border-left:4px solid #b88a35;padding-left:10px}
+.st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#70614b !important}
 .st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px !important}
 .st-key-main_navigation [data-testid="stColumn"] {width:auto !important;min-width:0 !important}
 .st-key-main_navigation [data-testid="stButton"] button {
     width:100%;min-height:82px;padding:14px 12px;
-    border:2px solid #8bbbc3 !important;border-radius:14px;
-    background:linear-gradient(#ffffff,#e0f0f2);color:#205b69;
-    box-shadow:0 6px 0 #8ab2b9,0 9px 14px #17384224;
+    border:2px solid #c7a66b !important;border-radius:14px;
+    background:linear-gradient(#ffffff,#f5e8ca);color:#76501e;
+    box-shadow:0 6px 0 #b89a63,0 9px 14px #513a1d24;
     transition:transform .12s,box-shadow .12s,background .12s;
 }
 .st-key-main_navigation [data-testid="stButton"] button p {font-size:18px !important;font-weight:800 !important;line-height:1.45;white-space:normal;color:inherit !important}
-.st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#d6ecf0;border-color:#267285 !important;box-shadow:0 8px 0 #8ab2b9,0 11px 18px #17384230}
-.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#258b9d,#166677);color:#ffffff;border-color:#c9a65e !important;box-shadow:0 6px 0 #195d6c,0 9px 14px #17384233,inset 0 2px 0 #f0dca6}
-.st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #8bbbc3}
-.st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #e0a000;outline-offset:4px}
+.st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#f3e2b9;border-color:#9e6d23 !important;box-shadow:0 8px 0 #b89a63,0 11px 18px #513a1d30}
+.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(#f4d991,#d0a34d);color:#38260e;border-color:#b88a35 !important;box-shadow:0 6px 0 #a2762f,0 9px 14px #513a1d33,inset 0 2px 0 #fff1c7}
+.st-key-main_navigation [data-testid="stButton"] button[kind="primary"]:hover {background:linear-gradient(#f8e4ac,#d4aa58);color:#38260e}
+.st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(4px);box-shadow:0 2px 0 #c7a66b}
+.st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #9a6716;outline-offset:4px}
 @media(max-width:980px){.st-key-main_navigation [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
  .st-key-main_navigation {padding:14px 10px 18px}
@@ -75,29 +76,39 @@ st.markdown("""
  .st-key-main_navigation [data-testid="stButton"] button p {font-size:16px !important}
 }
 
-.stApp {background:#f4f9fa}
+.stApp {background:#fbf7ee}
+[data-testid="stHeader"] {background:#fbf7ee}
+.stApp h1,.stApp h2,.stApp h3 {color:#3f2b18}
+.stApp [data-testid="stCaptionContainer"] p {color:#70614b}
+.stApp [data-testid="stMarkdownContainer"] a {color:#805618}
+.stApp [data-testid="stButton"]:not(.st-key-main_navigation *) button[kind="secondary"]:not(:disabled),
+.stApp [data-testid="stDownloadButton"] button:not(:disabled) {background:#fffdf7;border-color:#c7a66b;color:#654517}
+.stApp [data-testid="stButton"]:not(.st-key-main_navigation *) button[kind="secondary"]:not(:disabled):hover,
+.stApp [data-testid="stDownloadButton"] button:not(:disabled):hover {background:#f3e2b9;border-color:#9e6d23;color:#513811}
+.stApp [data-testid="stMetricValue"] {color:#493019}
+
 
 /* R40 institutional ranking table */
-.inst-table-wrap{overflow-x:auto;margin:14px 0;border:1px solid #c2dcdf;border-radius:10px;background:#fff}
-.inst-table{width:100%;min-width:860px;border-collapse:collapse;font-size:20px;color:#173842}
-.inst-table th{background:#205b69;color:#fff;font-size:18px;font-weight:750;padding:13px 14px;text-align:right;white-space:nowrap}
-.inst-table td{padding:12px 14px;border-bottom:1px solid #d5ebec;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.inst-table tbody tr:nth-child(even){background:#edf6f7}.inst-table tbody tr:hover{background:#dceff1}
+.inst-table-wrap{overflow-x:auto;margin:14px 0;border:1px solid #dfcda7;border-radius:10px;background:#fff}
+.inst-table{width:100%;min-width:860px;border-collapse:collapse;font-size:20px;color:#3f2b18}
+.inst-table th{background:#76501e;color:#fff;font-size:18px;font-weight:750;padding:13px 14px;text-align:right;white-space:nowrap}
+.inst-table td{padding:12px 14px;border-bottom:1px solid #e9dfc9;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inst-table tbody tr:nth-child(even){background:#fcf8ef}.inst-table tbody tr:hover{background:#f6ecd6}
 .inst-table tbody tr:last-child td{border-bottom:0}
 .inst-table th:first-child,.inst-table td:first-child{text-align:center;width:56px;color:inherit}
 .inst-table th:nth-child(2),.inst-table td:nth-child(2){text-align:left}
-.inst-table .inst-rank{font-weight:800;color:#087987}.inst-table .inst-name{font-size:22px;font-weight:800}
-.inst-code{display:inline-block;min-width:54px;margin-right:10px;color:#126470;font-size:19px}
+.inst-table .inst-rank{font-weight:800;color:#95671e}.inst-table .inst-name{font-size:22px;font-weight:800}
+.inst-code{display:inline-block;min-width:54px;margin-right:10px;color:#805618;font-size:19px}
 .inst-table .inst-total{font-weight:850;font-size:22px}.inst-table .inst-buy{color:#c61919}.inst-table .inst-sell{color:#006b3c}
 @media(max-width:560px){.inst-table{min-width:760px;font-size:18px}.inst-table th{font-size:16px;padding:11px 10px}.inst-table td{padding:11px 10px}.inst-table .inst-name,.inst-table .inst-total{font-size:20px}.inst-code{font-size:18px;min-width:44px;margin-right:6px}}
 
 /* R42 dividend history */
-.dividend-scroll{overflow-x:auto;margin:14px 0;border:1px solid #c2dcdf;border-radius:10px;background:#fff}
-.dividend-table{border-collapse:collapse;width:100%;min-width:790px;font-size:21px;color:#173842}
-.dividend-table th{background:#205b69;color:#fff;font-size:18px;padding:14px;text-align:right;white-space:nowrap}
-.dividend-table td{padding:13px 14px;text-align:right;border-bottom:1px solid #d5ebec;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dividend-scroll{overflow-x:auto;margin:14px 0;border:1px solid #dfcda7;border-radius:10px;background:#fff}
+.dividend-table{border-collapse:collapse;width:100%;min-width:790px;font-size:21px;color:#3f2b18}
+.dividend-table th{background:#76501e;color:#fff;font-size:18px;padding:14px;text-align:right;white-space:nowrap}
+.dividend-table td{padding:13px 14px;text-align:right;border-bottom:1px solid #e9dfc9;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dividend-table th:first-child,.dividend-table td:first-child{text-align:left;font-weight:750}
-.dividend-table tr:nth-child(even){background:#edf6f7}.dividend-table .dividend-total{color:#126470;font-weight:850}
+.dividend-table tr:nth-child(even){background:#fcf8ef}.dividend-table .dividend-total{color:#805618;font-weight:850}
 .dividend-table .dividend-note{font-size:16px;text-align:left;white-space:normal;min-width:210px}
 .dividend-detail{font-size:18px;min-width:1120px}
 @media(max-width:560px){.dividend-table{font-size:19px}.dividend-table th{font-size:16px}.dividend-table td{padding:11px}}
@@ -105,39 +116,39 @@ st.markdown("""
 #MainMenu, footer {visibility:hidden}
 .block-container {max-width: 1500px; padding-top: calc(5rem + env(safe-area-inset-top, 0px)) !important; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
-.board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#173842;letter-spacing:-.6px}
-.board-subtitle {color:#49656d;font-size:14px;margin-top:3px}
+.board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#3f2b18;letter-spacing:-.6px}
+.board-subtitle {color:#70614b;font-size:14px;margin-top:3px}
 .summarybar {display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.summarybox {flex:1;min-width:135px;border:1px solid #d5ebec;background:#ffffff;border-radius:13px;padding:12px}
-.summarybox .metric-label {display:block;color:#52647c;font-size:13px;margin-bottom:5px}
-.summarybox .metric-value {font-weight:800;font-size:21px;color:#173250}
-.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(110deg,#087987,#238e9c);color:#ffffff;border:1px solid #cfb578;border-top:3px solid #ddc38a;box-shadow:0 5px 17px #1c6c7726}
-.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#f4dfae}
+.summarybox {flex:1;min-width:135px;border:1px solid #e9dfc9;background:#ffffff;border-radius:13px;padding:12px}
+.summarybox .metric-label {display:block;color:#72634f;font-size:13px;margin-bottom:5px}
+.summarybox .metric-value {font-weight:800;font-size:21px;color:#48311b}
+.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(110deg,#59401f,#382712);color:#ffffff;border:1px solid #caa45d;border-top:3px solid #e8c779;box-shadow:0 5px 17px #65451c26}
+.index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#fbe7b5}
 .index-main {display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-top:4px}
 .index-level {font-size:clamp(32px,6.3vw,48px);line-height:1.25;font-weight:850;white-space:nowrap;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
 .index-move {font-size:clamp(18px,3.6vw,24px);line-height:1.4;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.index-up {color:#D60000}.index-down {color:#006B3C}.index-flat {color:#f2f8f9}
-.index-note {font-size:12px;color:#e1f2f4;margin-top:8px;line-height:1.6}
+.index-up {color:#D60000}.index-down {color:#006B3C}.index-flat {color:#fff6df}
+.index-note {font-size:12px;color:#fff5de;margin-top:8px;line-height:1.6}
 @media(max-width:560px){.index-card{padding:14px 12px}.index-main{gap:6px 13px}.index-level{font-size:34px}.index-move{font-size:20px}}
 
-.board-note {color:#53677c;font-size:13px;margin:8px 0 13px;line-height:1.65}
+.board-note {color:#70614b;font-size:13px;margin:8px 0 13px;line-height:1.65}
 .stock-list {display:flex;flex-direction:column;gap:7px}
-.stock-row {display:grid;grid-template-columns:42px minmax(125px,1.1fr) minmax(115px,.82fr) minmax(105px,.80fr) minmax(153px,1fr) minmax(90px,.72fr) minmax(250px,1.9fr) minmax(165px,1.25fr);gap:10px;align-items:center;background:#fff;border:1px solid #e1e8f0;border-left:5px solid #c7d7e6;border-radius:12px;padding:11px 9px;box-shadow:0 1px 3px #142b4510;font-size:14px;color:#24374c}
-.stock-head {font-size:12px;font-weight:700;color:#52667e;background:#e9f1fa;box-shadow:none}
-.stock-row .rank {font-size:19px;font-weight:800;text-align:center;color:#24466d}
+.stock-row {display:grid;grid-template-columns:42px minmax(125px,1.1fr) minmax(115px,.82fr) minmax(105px,.80fr) minmax(153px,1fr) minmax(90px,.72fr) minmax(250px,1.9fr) minmax(165px,1.25fr);gap:10px;align-items:center;background:#fff;border:1px solid #e9dfca;border-left:5px solid #d2bb8a;border-radius:12px;padding:11px 9px;box-shadow:0 1px 3px #513a1d10;font-size:14px;color:#44301d}
+.stock-head {font-size:12px;font-weight:700;color:#79674c;background:#f2e6ca;box-shadow:none}
+.stock-row .rank {font-size:19px;font-weight:800;text-align:center;color:#79521c}
 .stock-row .identity-line {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.stock-row .stock-code {font-size:15px;line-height:1.3;font-weight:850;color:#075ca8;background:#e6f3ff;border:1px solid #b5d9fa;padding:3px 7px;border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.stock-row .stock-market {font-size:12px;color:#5e7792;margin-top:4px}
-.stock-row .stock-name {font-size:17px;font-weight:780;line-height:1.3;color:#213b5c}
+.stock-row .stock-code {font-size:15px;line-height:1.3;font-weight:850;color:#805618;background:#faf0d9;border:1px solid #d9bc7c;padding:3px 7px;border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stock-row .stock-market {font-size:12px;color:#79674c;margin-top:4px}
+.stock-row .stock-name {font-size:17px;font-weight:780;line-height:1.3;color:#493019}
 .stock-row .price-value {font-size:20px;font-weight:850;white-space:nowrap}
 .stock-row .change {font-size:13px;white-space:nowrap;margin-top:3px}
-.stock-row .pe-inline {font-size:13px;color:#395672;font-weight:600;margin-top:4px;white-space:nowrap}
-.stock-row .pe-inline strong {font-size:16px;color:#105791;font-weight:850}
+.stock-row .pe-inline {font-size:13px;color:#6f5736;font-weight:600;margin-top:4px;white-space:nowrap}
+.stock-row .pe-inline strong {font-size:16px;color:#805618;font-weight:850}
 .stock-row .cap {font-weight:700;white-space:nowrap}
-.stock-row .cap-label {font-size:12px;color:#6a7a8f;margin-top:3px}
+.stock-row .cap-label {font-size:12px;color:#79674c;margin-top:3px}
 .stock-row .ma {font-size:12px;line-height:1.85;display:flex;gap:10px;flex-wrap:wrap}
-.stock-row .ma strong {font-size:13px;color:#334c68}
-.stock-row .info {font-size:11px;color:#6e8298;line-height:1.5}
+.stock-row .ma strong {font-size:13px;color:#594329}
+.stock-row .info {font-size:11px;color:#74644e;line-height:1.5}
 .stock-row .flag {font-size:12px;font-weight:750;line-height:1.5}
 .stock-row .warn {font-size:12px;font-weight:800;line-height:1.45}
 .stock-row.limit-up {background:#D60000;border-left-color:#8C0000;border-color:#B50000}
@@ -149,13 +160,13 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .stock-row .warn {color:#935419}
 .stock-row.ma-year .warn {color:#6940a6}
 .stock-row.ma-both .warn {color:#983d1a}
-.stock-row .plain {color:#546d83}
+.stock-row .plain {color:#74644e}
 @media(max-width:1040px) {
 .stock-head {display:none}
 .stock-row {grid-template-columns:37px minmax(125px,1.25fr) minmax(90px,.9fr) minmax(100px,.9fr);grid-template-areas:"rank identity price cap" "rank flags flags pe" "ma ma ma ma" "quote quote quote quote";column-gap:9px;row-gap:4px}
 .stock-row .rank{grid-area:rank}.stock-row .identity{grid-area:identity}.stock-row .price{grid-area:price}.stock-row .cap{grid-area:cap}
 .stock-row .flags{grid-area:flags}.stock-row .pe-inline{grid-area:pe}.stock-row .ma{grid-area:ma}.stock-row .info{grid-area:quote}
-.stock-row .ma {display:flex;gap:12px;flex-wrap:wrap;padding-top:5px;border-top:1px solid #e1e8f0;margin-top:4px}
+.stock-row .ma {display:flex;gap:12px;flex-wrap:wrap;padding-top:5px;border-top:1px solid #e9dfca;margin-top:4px}
 .stock-row .flags{display:flex;gap:10px;flex-wrap:wrap}
 .stock-row .pe-inline{font-size:11px;letter-spacing:-.2px}
 .stock-row .pe-inline strong{font-size:13px}
@@ -341,7 +352,7 @@ div[data-testid="stButton"] button, div[data-testid="stDownloadButton"] button {
   .stock-row .change,.stock-row .pe-inline,.stock-row .cap-label {margin-top:2px}
   .stock-row .cap-label {margin-left:4px}
   .stock-row .flags {display:flex;gap:2px 12px;align-items:center;flex-wrap:wrap}
-  .stock-row .ma {display:flex;gap:3px 14px;justify-content:flex-start;align-items:center;flex-wrap:wrap;padding-top:5px;margin-top:1px;border-top:1px solid #e1e8f0}
+  .stock-row .ma {display:flex;gap:3px 14px;justify-content:flex-start;align-items:center;flex-wrap:wrap;padding-top:5px;margin-top:1px;border-top:1px solid #e9dfca}
   .stock-row .info {margin-top:1px;overflow-wrap:anywhere}
   .summarybar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
   .summarybox {width:100%;min-width:0;padding:9px 10px}
@@ -799,7 +810,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · R37 法人買超／賣超前20名 · 湖水藍＋金色點綴 · 立體功能按鈕 · 半年線＋年線專頁 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · 法人買超／賣超前20名 · 香檳金＋暖白 · 立體功能按鈕 · 半年線＋年線專頁 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 

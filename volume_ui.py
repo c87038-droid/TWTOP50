@@ -1,4 +1,4 @@
-"""Volume ranks UI; teal + gold accents matching the existing TOP50 website."""
+"""Volume ranks UI; champagne gold theme matching the existing TOP50 website."""
 from html import escape
 import streamlit as st
 import market_data as md
@@ -16,10 +16,10 @@ def render():
     st.markdown("""
     <style>
     .volume-table{min-width:0!important}
-    .volume-table tr.vol-top50 td{background:#fff5d6!important;border-bottom-color:#e1be6b!important}
+    .volume-table tr.vol-top50 td{background:#ffefbd!important;border-bottom-color:#e1be6b!important}
     .volume-table tr.vol-top50 td:first-child{border-left:5px solid #c69b37}
-    .vol-badge{display:block;width:fit-content;padding:4px 9px;margin:5px 0 0;color:#694907;background:#ffe4a2;border:1px solid #c69b37;border-radius:7px;font-size:15px;font-weight:850;white-space:nowrap}
-    .volume-table .inst-total{color:#175c70}
+    .vol-badge{display:block;width:fit-content;padding:4px 9px;margin:5px 0 0;color:#694907;background:#ffdc82;border:1px solid #c69b37;border-radius:7px;font-size:15px;font-weight:850;white-space:nowrap}
+    .volume-table .inst-total{color:#805618}
     @media(max-width:760px){
       .volume-table td,.volume-table th{padding:9px 8px!important}
       .volume-table .inst-code{display:block;margin:0}
