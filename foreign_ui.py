@@ -28,7 +28,7 @@ def render():
     st.caption('單日依當日外資淨買超排序；區間先將每一交易日買超與賣超相抵加總，再取淨買超前20名。不是連續買超條件。')
     today=md.now_tw().date()
     mode=st.radio('查詢方式',['單日','日期區間'],horizontal=True,key='foreign_mode')
-    latest=st.checkbox('使用最近已公布交易日',value=True,key='foreign_latest') if mode=='單日' else False
+    latest=st.checkbox('使用最近已公布交易日',value=False,key='foreign_latest') if mode=='單日' else False
     with st.form('foreign_query_form'):
         if mode=='單日':
             selected=st.date_input('查詢日期',value=today,min_value=date(2007,4,20),max_value=today,
