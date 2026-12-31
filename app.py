@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261231-R51-AMOUNT-TOP20"
+WEB_BUILD = "20261231-R52-REMOVE-VOLUME-PAGE"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -1058,8 +1058,8 @@ def select_main_page(name):
     st.session_state["main_page"] = name
 
 
-MAIN_PAGES = ("市值排行", "成交量前20名", "成交金額前20名", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "外資買超前20名", "連續買超前20名", "歷年股利政策", "股市焦點新聞")
-MAIN_ICONS = ("📈", "📊", "💵", "📉", "📥", "📤", "🌏", "📋", "💰", "📰")
+MAIN_PAGES = ("市值排行", "成交金額前20名", "跌破半年線與年線", "三大法人買超前20名", "三大法人賣超前20名", "外資買超前20名", "連續買超前20名", "歷年股利政策", "股市焦點新聞")
+MAIN_ICONS = ("📈", "💵", "📉", "📥", "📤", "🌏", "📋", "💰", "📰")
 if st.session_state.get("main_page") not in MAIN_PAGES:
     st.session_state["main_page"] = MAIN_PAGES[0]
 page = st.session_state["main_page"]
@@ -1073,13 +1073,6 @@ with st.container(key="main_navigation"):
     st.caption(f"目前頁面：{page}")
 if page == "市值排行":
     live_board()
-elif page == "成交量前20名":
-    try:
-        from volume_ui import render
-    except ImportError:
-        st.error("請同步上傳 R47 更新包中的 volume_rank.py 與 volume_ui.py。")
-    else:
-        render()
 elif page == "成交金額前20名":
     try:
         from amount_ui import render
