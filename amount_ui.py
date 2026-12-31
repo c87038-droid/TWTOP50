@@ -1,4 +1,4 @@
-"""Transaction amount ranks UI; Minimal white, graphite and champagne gold theme matching the existing TOP50 website."""
+"""Transaction amount ranks UI; Fund-Sharing V3.7.41 color theme matching the existing TOP50 website."""
 from html import escape
 import streamlit as st
 import market_data as md
@@ -19,7 +19,7 @@ def render():
     .amount-table tr.vol-top50 td{background:#F6ECD7!important;border-bottom-color:#DBC59B!important}
     .amount-table tr.vol-top50 td:first-child{border-left:5px solid #BA9B5E}
     .vol-badge{display:block;width:fit-content;padding:4px 9px;margin:5px 0 0;color:#634D27;background:#EEE0C2;border:1px solid #BA9B5E;border-radius:7px;font-size:15px;font-weight:850;white-space:nowrap}
-    .amount-table .inst-total{color:#303640}
+    .amount-table .inst-total{color:#205B69}
     @media(max-width:760px){
       .amount-table td,.amount-table th{padding:9px 8px!important}
       .amount-table .inst-code{display:block;margin:0}
