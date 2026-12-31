@@ -1,4 +1,4 @@
-"""Transaction amount ranks UI; deep navy and pale gold theme matching the existing TOP50 website."""
+"""Transaction amount ranks UI; Tiffany teal and mist gold theme matching the existing TOP50 website."""
 from html import escape
 import streamlit as st
 import market_data as md
@@ -16,10 +16,10 @@ def render():
     st.markdown("""
     <style>
     .amount-table{min-width:0!important}
-    .amount-table tr.vol-top50 td{background:#F7F1E4!important;border-bottom-color:#D9C69E!important}
-    .amount-table tr.vol-top50 td:first-child{border-left:5px solid #BDA16B}
-    .vol-badge{display:block;width:fit-content;padding:4px 9px;margin:5px 0 0;color:#614B25;background:#EADAB9;border:1px solid #BDA16B;border-radius:7px;font-size:15px;font-weight:850;white-space:nowrap}
-    .amount-table .inst-total{color:#355575}
+    .amount-table tr.vol-top50 td{background:#F6F0E2!important;border-bottom-color:#DBC59B!important}
+    .amount-table tr.vol-top50 td:first-child{border-left:5px solid #C7A871}
+    .vol-badge{display:block;width:fit-content;padding:4px 9px;margin:5px 0 0;color:#634D27;background:#EEE0C2;border:1px solid #C7A871;border-radius:7px;font-size:15px;font-weight:850;white-space:nowrap}
+    .amount-table .inst-total{color:#28656D}
     @media(max-width:760px){
       .amount-table td,.amount-table th{padding:9px 8px!important}
       .amount-table .inst-code{display:block;margin:0}
