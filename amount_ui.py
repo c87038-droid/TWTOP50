@@ -1,4 +1,4 @@
-"""Transaction amount ranks UI; Tiffany teal and mist gold theme matching the existing TOP50 website."""
+"""Transaction amount ranks UI; Pearl white and rose gold theme matching the existing TOP50 website."""
 from html import escape
 import streamlit as st
 import market_data as md
@@ -19,7 +19,7 @@ def render():
     .amount-table tr.vol-top50 td{background:#F6F0E2!important;border-bottom-color:#DBC59B!important}
     .amount-table tr.vol-top50 td:first-child{border-left:5px solid #C7A871}
     .vol-badge{display:block;width:fit-content;padding:4px 9px;margin:5px 0 0;color:#634D27;background:#EEE0C2;border:1px solid #C7A871;border-radius:7px;font-size:15px;font-weight:850;white-space:nowrap}
-    .amount-table .inst-total{color:#28656D}
+    .amount-table .inst-total{color:#805A50}
     @media(max-width:760px){
       .amount-table td,.amount-table th{padding:9px 8px!important}
       .amount-table .inst-code{display:block;margin:0}

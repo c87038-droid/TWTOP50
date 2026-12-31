@@ -17,13 +17,13 @@ def render():
     st.subheader('📰 股市焦點新聞')
     st.caption('台股、大盤法人、產業個股與國際財經｜依媒體發布時間由新到舊排列。')
     st.markdown('''<style>
-.news-list{list-style:none;padding:0;margin:14px 0;border:1px solid #C6DCDD;border-radius:12px;overflow:hidden;background:#fff}
-.news-row{display:flex;gap:16px;padding:17px 18px;border-bottom:1px solid #DCEBEC;align-items:flex-start}
-.news-row:last-child{border-bottom:0}.news-row:nth-child(even){background:#F5FAFA}
-.news-number{min-width:30px;color:#28656D;font-size:21px;font-weight:850;line-height:1.5}
-.news-content{min-width:0;flex:1}.news-title{font-size:22px;font-weight:750;color:#24464A!important;text-decoration:none!important;line-height:1.6;overflow-wrap:anywhere}
-.news-title:hover{color:#28656D!important;text-decoration:underline!important}.news-meta{color:#4C686C;font-size:15px;margin-top:7px;line-height:1.6}
-.news-tag{color:#326F79;background:#D4EDEE;border-radius:5px;padding:2px 7px;margin-left:8px;white-space:nowrap}
+.news-list{list-style:none;padding:0;margin:14px 0;border:1px solid #E5D2CB;border-radius:12px;overflow:hidden;background:#fff}
+.news-row{display:flex;gap:16px;padding:17px 18px;border-bottom:1px solid #EDDFD9;align-items:flex-start}
+.news-row:last-child{border-bottom:0}.news-row:nth-child(even){background:#FCF8F6}
+.news-number{min-width:30px;color:#805A50;font-size:21px;font-weight:850;line-height:1.5}
+.news-content{min-width:0;flex:1}.news-title{font-size:22px;font-weight:750;color:#493832!important;text-decoration:none!important;line-height:1.6;overflow-wrap:anywhere}
+.news-title:hover{color:#805A50!important;text-decoration:underline!important}.news-meta{color:#745C56;font-size:15px;margin-top:7px;line-height:1.6}
+.news-tag{color:#805A50;background:#F1E1DB;border-radius:5px;padding:2px 7px;margin-left:8px;white-space:nowrap}
 @media(max-width:560px){.news-row{padding:14px 12px;gap:9px}.news-title{font-size:20px}.news-meta{font-size:14px}.news-number{font-size:19px;min-width:25px}}
 </style>''', unsafe_allow_html=True)
     st.caption('每天開啟時自動讀取；頁面開著時每15分鐘重新查詢。新聞隨媒體更新，網站關閉或休眠時不在背景持續執行。')
