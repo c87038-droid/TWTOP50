@@ -21,7 +21,7 @@ st.set_page_config(
 )
 
 # 雙檔版本驗證：即使 GitHub 只更新 app.py，仍能顯示可理解的錯誤，而非 ImportError。
-WEB_BUILD = "20261231-R56-FUND-SHARING-COLORS"
+WEB_BUILD = "20270101-R57-FUND-PLATFORM-GOLD"
 EXPECTED_DATA_BUILD = "20261110-R22-MOBILE-FAST"
 REQUIRED = (
     "TOP", "CANDIDATES", "HistoryStore", "MisClient", "apply_mis", "csv_bytes",
@@ -51,7 +51,7 @@ st.markdown("""
 
 /* R35: Real navigation buttons, scoped to the main menu. */
 .st-key-main_navigation {padding:18px;margin:16px 0 10px;background:#FFFFFF;border:1px solid #D5EBEC;border-radius:12px}
-.st-key-main_navigation h3 {color:#087987 !important;font-size:23px !important;border-left:4px solid #69B5C3;padding-left:10px}
+.st-key-main_navigation h3 {color:#087987 !important;font-size:23px !important;border-left:4px solid #C7A56A;padding-left:10px}
 .st-key-main_navigation [data-testid="stCaptionContainer"] p {color:#49656D !important}
 .st-key-main_navigation [data-testid="stHorizontalBlock"] {display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px !important}
 .st-key-main_navigation [data-testid="stColumn"] {width:auto !important;min-width:0 !important}
@@ -64,7 +64,7 @@ st.markdown("""
 }
 .st-key-main_navigation [data-testid="stButton"] button p {font-size:18px !important;font-weight:800 !important;line-height:1.45;white-space:normal;color:inherit !important}
 .st-key-main_navigation [data-testid="stButton"] button:hover {transform:translateY(-2px);background:#E7F5F6;border-color:#69B5C3 !important;box-shadow:0 4px 0 #8AB2B9,0 7px 13px #17384224}
-.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(180deg,#087987,#166677);color:#FFFFFF;border-color:#195D6C !important;box-shadow:0 4px 0 #14535E,0 7px 13px #17384224,inset 0 1px 0 #FFFFFF65}
+.st-key-main_navigation [data-testid="stButton"] button[kind="primary"] {background:linear-gradient(180deg,#087987,#166677);color:#FFFFFF;border-color:#D5B777 !important;box-shadow:0 4px 0 #14535E,0 7px 13px #17384224,inset 0 -2px 0 #D5B777,inset 0 1px 0 #FFFFFF65}
 .st-key-main_navigation [data-testid="stButton"] button[kind="primary"]:hover {background:#166677;color:#FFFFFF}
 .st-key-main_navigation [data-testid="stButton"] button:active {transform:translateY(3px);box-shadow:0 1px 0 #537D85,inset 0 2px 5px #17384225}
 .st-key-main_navigation [data-testid="stButton"] button:focus-visible {outline:3px solid #E0A000;outline-offset:4px}
@@ -116,13 +116,13 @@ st.markdown("""
 #MainMenu, footer {visibility:hidden}
 .block-container {max-width: 1500px; padding-top: calc(5rem + env(safe-area-inset-top, 0px)) !important; padding-bottom: 3rem}
 h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
-.board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#FFFFFF;letter-spacing:-.6px;background:linear-gradient(110deg,#087987,#238E9C);padding:17px 20px;border-radius:16px}
+.board-title {font-size:clamp(25px,3vw,36px);font-weight:850;color:#FFFFFF;letter-spacing:-.6px;background:linear-gradient(110deg,#087987,#238E9C);padding:17px 20px;border-radius:16px;border-bottom:3px solid #D5B777}
 .board-subtitle {color:#49656D;font-size:14px;margin-top:3px}
 .summarybar {display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .summarybox {flex:1;min-width:135px;border:1px solid #DCECEE;background:#ffffff;border-radius:13px;padding:12px}
 .summarybox .metric-label {display:block;color:#49656D;font-size:13px;margin-bottom:5px}
 .summarybox .metric-value {font-weight:800;font-size:21px;color:#173842}
-.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(145deg,#D7F4F7,#B8E4EB);color:#083E57;border:2px solid #69B5C3;border-top:5px solid #237E91;box-shadow:0 3px 9px #18576620}
+.index-card {padding:16px 20px;margin:14px 0 12px;border-radius:16px;background:linear-gradient(145deg,#D7F4F7,#B8E4EB);color:#083E57;border:2px solid #69B5C3;border-top:4px solid #C7A56A;box-shadow:0 3px 9px #18576620}
 .index-title {font-size:15px;font-weight:700;letter-spacing:.4px;color:#124D61}
 .index-main {display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-top:4px}
 .index-level {font-size:clamp(32px,6.3vw,48px);line-height:1.25;font-weight:850;white-space:nowrap;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
@@ -134,7 +134,7 @@ h1,h2,h3 {font-family:system-ui,'Microsoft JhengHei',sans-serif}
 .board-note {color:#49656D;font-size:13px;margin:8px 0 13px;line-height:1.65}
 .stock-list {display:flex;flex-direction:column;gap:7px}
 .stock-row {display:grid;grid-template-columns:42px minmax(125px,1.1fr) minmax(115px,.82fr) minmax(105px,.80fr) minmax(153px,1fr) minmax(90px,.72fr) minmax(250px,1.9fr) minmax(165px,1.25fr);gap:10px;align-items:center;background:#fff;border:1px solid #D5EBEC;border-left:5px solid #44B5BF;border-radius:12px;padding:11px 9px;box-shadow:0 1px 3px #08798710;font-size:14px;color:#173842}
-.stock-head {font-size:12px;font-weight:700;color:#FFFFFF;background:#087987;border-left-color:#69B5C3;box-shadow:none}
+.stock-head {font-size:12px;font-weight:700;color:#FFFFFF;background:#087987;border-left-color:#C7A56A;box-shadow:none}
 .stock-row .rank {font-size:19px;font-weight:800;text-align:center;color:#205B69}
 .stock-row .identity-line {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .stock-row .stock-code {font-size:15px;line-height:1.3;font-weight:850;color:#205B69;background:#E6F6F7;border:1px solid #8BBBC3;padding:3px 7px;border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -810,7 +810,7 @@ def stock_html(row):
 </div>'''
 
 
-st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · 法人買超／賣超前20名 · 基金查詢平台配色 · 立體功能按鈕 · 半年線＋年線專頁 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
+st.markdown('<div class="board-title">📈 台股市值 TOP 50｜大盤指數＋本益比</div><div class="board-subtitle">上市＋上櫃 · 單頁 50 名 · 盤中／盤後 · 官方收盤本益比 · 五條均線 · 大盤漲跌 · 法人買超／賣超前20名 · 基金查詢平台配色＋香檳金 · 立體功能按鈕 · 半年線＋年線專頁 · 正紅／深綠卡片</div>', unsafe_allow_html=True)
 st.caption("免費資料顯示｜查詢時間 ≠ 成交時間；人工交叉核對：[HiStock 台股排行](https://histock.tw/stock/rank.aspx)（不作為自動抓取來源）。")
 
 
